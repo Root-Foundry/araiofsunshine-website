@@ -15,7 +15,7 @@ const HEADER_HTML = `
         <div class="header-content">
             <div class="logo">
                 <a href="/" class="logo-link">
-                    <img src="/cropped-logo.webp" alt="A Rai of Sunshine logo" height="60">
+                    <img src="/cropped-logo.webp" alt="A Rai of Sunshine logo" width="60" height="60">
                 </a>
             </div>
 
@@ -211,7 +211,7 @@ const config: BlogConfig = {
 
   contactUrl: 'https://araiofsunshine.org/join',
   logoUrl: 'https://araiofsunshine.org/cropped-logo.png',
-  defaultShareImage: 'https://araiofsunshine.org/cropped-logo.png',
+  defaultShareImage: 'https://araiofsunshine.org/pictures/share-card.jpg',
 
   // From the tokens in styles.css.
   brand: {

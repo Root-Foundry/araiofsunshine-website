@@ -47,7 +47,7 @@ function withPage(url: string, page: number): string {
 
 export function renderIndexPage(config: BlogConfig, result: PostPage, page: number): string {
   const path = blogPath(config);
-  const title = page > 1 ? `${config.blogTitle} – Page ${page}` : config.blogTitle;
+  const title = `${page > 1 ? `${config.blogTitle} – Page ${page}` : config.blogTitle} | ${config.siteName}`;
   const list = result.posts.length
     ? `<ul class="blog-list">${result.posts.map((post) => postCard(config, post)).join('')}</ul>`
     : '<p class="blog-empty">No posts yet — check back soon.</p>';
@@ -89,7 +89,7 @@ export function renderTagPage(config: BlogConfig, tag: string, result: PostPage,
   return renderDocument(
     config,
     {
-      title: `Posts tagged “${tag}” | ${config.blogTitle}`,
+      title: `Posts tagged “${tag}” | ${config.siteName}`,
       description: `${config.blogTitle} posts about ${tag}.`,
       url: withPage(path, page),
       type: 'website',

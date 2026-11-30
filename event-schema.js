@@ -4,6 +4,7 @@
 
 const ORGANIZER = { '@type': 'NGO', name: 'A Rai of Sunshine of North Florida Inc.', url: 'https://araiofsunshine.org/' };
 const DEFAULT_ADDRESS = '850 N. Jefferson Street, Unit 805, Monticello, FL 32344';
+const EVENT_IMAGE = 'https://araiofsunshine.org/pictures/share-card.jpg';
 
 /** "2026-12-05" + "15:00" -> "2026-12-05T15:00:00-05:00", in Monticello's time zone (daylight saving included). */
 function startDate(date, time) {
@@ -30,6 +31,7 @@ export function addEventSchema(events) {
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         location: { '@type': 'Place', name: e.location || 'A Rai of Sunshine', address: e.location || DEFAULT_ADDRESS },
         description: e.description || undefined,
+        image: [EVENT_IMAGE],
         organizer: ORGANIZER,
         url: 'https://araiofsunshine.org/events',
     })));
