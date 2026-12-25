@@ -5,17 +5,20 @@ document.addEventListener('DOMContentLoaded', function() {
     if (hero) {
         // Array of background images from the pictures folder
         const images = [
-            'pictures/1000057667-1.jpg',
-            'pictures/1000057698.jpg',
-            'pictures/1765820837120.jpg',
-            'pictures/571256292_1205811701577881_8532757700362765109_n.jpg',
-            'pictures/571274867_1206477381511313_6460864454838217308_n.jpg',
-            'pictures/571351855_1205811724911212_4181540521471198377_n.jpg',
-            'pictures/571374457_1205811461577905_4848722281407988578_n.jpg',
-            'pictures/702676692_1457713459731741_6817820080791380090_n.jpg',
-            'pictures/711116410_1026842980012722_3840939579753963428_n.jpg'
-        ];
-        
+            'pictures/1000057667-1.webp',
+            'pictures/1000057698.webp',
+            'pictures/1765820837120.webp',
+            'pictures/571256292_1205811701577881_8532757700362765109_n.webp',
+            'pictures/571274867_1206477381511313_6460864454838217308_n.webp',
+            'pictures/571351855_1205811724911212_4181540521471198377_n.webp',
+            'pictures/571374457_1205811461577905_4848722281407988578_n.webp',
+            'pictures/702676692_1457713459731741_6817820080791380090_n.webp',
+            'pictures/711116410_1026842980012722_3840939579753963428_n.webp'
+        ].map(function(src) {
+            // Phones get the 900px "-sm" copies (same breakpoint as the .hero rule in styles.css).
+            return window.matchMedia('(max-width: 768px)').matches ? src.replace('.webp', '-sm.webp') : src;
+        });
+
         let currentIndex = 0;
         
         // Create background layers for crossfade effect
@@ -30,7 +33,9 @@ document.addEventListener('DOMContentLoaded', function() {
         
         hero.insertBefore(bg2, hero.firstChild);
         hero.insertBefore(bg1, hero.firstChild);
-        
+        // The layers take over from the CSS first slide, so it doesn't show through mid-crossfade.
+        hero.style.backgroundImage = 'none';
+
         let isFirstLayer = true;
         
         // Change background every 5 seconds with crossfade
@@ -71,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
         slides.forEach(function(slide, index) {
             const dot = document.createElement('button');
             dot.className = 'carousel-dot';
-            dot.setAttribute('aria-label', 'Go to photo ' + (index + 1));
+            dot.setAttribute('aria-label', 'Go to slide ' + (index + 1));
             dot.addEventListener('click', function() {
                 goToSlide(index);
                 restartAutoplay();
@@ -81,8 +86,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const dots = Array.from(dotsContainer.querySelectorAll('.carousel-dot'));
 
+        const videos = Array.from(track.querySelectorAll('video'));
+
+        // Later photos (and the video posters) are in index.html as data-src / data-poster, so they don't
+        // compete with the page's first load. Load each one when it becomes the current or next slide.
+        function loadSlide(index) {
+            const slide = slides[(index + slides.length) % slides.length];
+            const img = slide.querySelector('img[data-src]');
+            if (img) {
+                img.src = img.dataset.src;
+                img.removeAttribute('data-src');
+            }
+            const video = slide.querySelector('video[data-poster]');
+            if (video) {
+                video.poster = video.dataset.poster;
+                video.removeAttribute('data-poster');
+            }
+        }
+
         function goToSlide(index) {
             currentIndex = (index + slides.length) % slides.length;
+            loadSlide(currentIndex);
+            loadSlide(currentIndex + 1);
+            videos.forEach(function(video) {
+                if (!slides[currentIndex].contains(video)) video.pause();
+            });
             track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
             dots.forEach(function(dot, i) {
                 dot.classList.toggle('active', i === currentIndex);
@@ -90,6 +118,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function startAutoplay() {
+            // Don't slide away from a video someone is watching.
+            if (videos.some(function(video) { return !video.paused; })) return;
             autoplayTimer = setInterval(function() {
                 goToSlide(currentIndex + 1);
             }, 5000);
@@ -116,6 +146,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
         carousel.addEventListener('mouseleave', function() {
             restartAutoplay();
+        });
+
+        videos.forEach(function(video) {
+            video.addEventListener('play', function() {
+                clearInterval(autoplayTimer);
+            });
+            video.addEventListener('pause', restartAutoplay);
         });
 
         goToSlide(0);
@@ -192,153 +229,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
-
-// Newsletter Form Submission
-const newsletterForm = document.querySelector('.newsletter-form');
-if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const emailInput = this.querySelector('.newsletter-input');
-        const submitButton = this.querySelector('button[type="submit"]');
-        const messageDiv = document.getElementById('newsletterMessage');
-        const email = emailInput.value;
-        
-        // Basic email validation
-        if (!isValidEmail(email)) {
-            if (messageDiv) {
-                messageDiv.textContent = 'Please enter a valid email address.';
-                messageDiv.className = 'form-message error';
-                messageDiv.style.display = 'block';
-            }
-            return;
-        }
-        
-        // Disable button and show loading state
-        submitButton.disabled = true;
-        const originalText = submitButton.textContent;
-        submitButton.textContent = 'Subscribing...';
-        
-        // Simulate API call (replace with actual form service)
-        setTimeout(() => {
-            if (messageDiv) {
-                messageDiv.textContent = 'Thank you for subscribing! Check your email for confirmation.';
-                messageDiv.className = 'form-message success';
-                messageDiv.style.display = 'block';
-            }
-            emailInput.value = '';
-            
-            // Reset button
-            submitButton.disabled = false;
-            submitButton.textContent = originalText;
-        }, 1500);
-    });
-}
-
-// Contact Form Submission
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const submitButton = this.querySelector('button[type="submit"]');
-        const messageDiv = document.getElementById('formMessage');
-        const formData = new FormData(this);
-        
-        // Validate form
-        const firstName = formData.get('firstName');
-        const lastName = formData.get('lastName');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
-        const privacy = formData.get('privacy');
-        
-        if (!firstName || !lastName || !email || !subject || !message) {
-            if (messageDiv) {
-                messageDiv.textContent = 'Please fill in all required fields.';
-                messageDiv.className = 'form-message error';
-                messageDiv.style.display = 'block';
-            }
-            return;
-        }
-        
-        if (!isValidEmail(email)) {
-            if (messageDiv) {
-                messageDiv.textContent = 'Please enter a valid email address.';
-                messageDiv.className = 'form-message error';
-                messageDiv.style.display = 'block';
-            }
-            return;
-        }
-        
-        if (!privacy) {
-            if (messageDiv) {
-                messageDiv.textContent = 'Please accept the privacy policy.';
-                messageDiv.className = 'form-message error';
-                messageDiv.style.display = 'block';
-            }
-            return;
-        }
-        
-        // Disable button and show loading state
-        submitButton.disabled = true;
-        const originalText = submitButton.innerHTML;
-        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        
-        // Simulate API call (replace with actual form service like Formspree, Basin, or Netlify Forms)
-        setTimeout(() => {
-            if (messageDiv) {
-                messageDiv.textContent = 'Thank you for your message! We\'ll get back to you within 24-48 hours.';
-                messageDiv.className = 'form-message success';
-                messageDiv.style.display = 'block';
-            }
-            
-            // Reset form
-            contactForm.reset();
-            
-            // Reset button
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalText;
-            
-            // Scroll to message
-            messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 1500);
-        
-        // INTEGRATION NOTE: Replace the setTimeout above with actual form submission
-        // Option 1: Formspree (https://formspree.io) - Free tier available
-        // Option 2: Basin (https://usebasin.com) - Free tier available
-        // Option 3: Netlify Forms (if hosting on Netlify) - Free
-        // Option 4: EmailJS (https://www.emailjs.com) - Free tier available
-        
-        /* Example Formspree integration:
-        fetch('https://formspree.io/f/YOUR_FORM_ID', {
-            method: 'POST',
-            body: formData,
-            headers: {
-                'Accept': 'application/json'
-            }
-        }).then(response => {
-            if (response.ok) {
-                messageDiv.textContent = 'Thank you for your message!';
-                messageDiv.className = 'form-message success';
-                contactForm.reset();
-            } else {
-                messageDiv.textContent = 'Oops! There was a problem.';
-                messageDiv.className = 'form-message error';
-            }
-            messageDiv.style.display = 'block';
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalText;
-        });
-        */
-    });
-}
-
-// Email validation helper
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
 
 // Header scroll effect (optional - adds shadow on scroll)
 let lastScroll = 0;

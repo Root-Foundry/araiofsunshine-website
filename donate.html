@@ -3,41 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Support A Rai of Sunshine and help us continue providing essential services to families with disabilities in Jefferson County.">
-    <title>Donate | A Rai of Sunshine of North Florida Inc.</title>
-    <link rel="canonical" href="https://araiofsunshine.org/donate.html">
+    <meta name="description" content="Your gift helps A Rai of Sunshine support families and individuals with disabilities in Jefferson County, Florida. Give once or monthly online.">
+    <title>Donate | Help Families with Disabilities | A Rai of Sunshine</title>
+    <link rel="canonical" href="https://araiofsunshine.org/donate">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://araiofsunshine.org/donate.html">
-    <meta property="og:title" content="Donate | A Rai of Sunshine of North Florida Inc.">
-    <meta property="og:description" content="Support A Rai of Sunshine and help us continue providing essential services to families with disabilities in Jefferson County.">
-    <meta property="og:image" content="https://araiofsunshine.org/cropped-logo.png">
+    <meta property="og:url" content="https://araiofsunshine.org/donate">
+    <meta property="og:title" content="Donate | Help Families with Disabilities | A Rai of Sunshine">
+    <meta property="og:description" content="Your gift helps A Rai of Sunshine support families and individuals with disabilities in Jefferson County, Florida. Give once or monthly online.">
+    <meta property="og:image" content="https://araiofsunshine.org/pictures/share-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A Rai of Sunshine of North Florida: support, resources and community for people with disabilities and their families">
     <meta property="og:site_name" content="A Rai of Sunshine of North Florida Inc.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Donate | A Rai of Sunshine of North Florida Inc.">
-    <meta name="twitter:description" content="Support A Rai of Sunshine and help us continue providing essential services to families with disabilities in Jefferson County.">
-    <meta name="twitter:image" content="https://araiofsunshine.org/cropped-logo.png">
+    <meta name="twitter:title" content="Donate | Help Families with Disabilities | A Rai of Sunshine">
+    <meta name="twitter:description" content="Your gift helps A Rai of Sunshine support families and individuals with disabilities in Jefferson County, Florida. Give once or monthly online.">
+    <meta name="twitter:image" content="https://araiofsunshine.org/pictures/share-card.jpg">
+    <meta name="twitter:image:alt" content="A Rai of Sunshine of North Florida: support, resources and community for people with disabilities and their families">
 
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="fonts/fontawesome-subset.css">
 
-    <script>
-  window._rootfoundry = {
-    dashboardUrl: 'https://root-foundry.com/client/dashboard?clientId=client_e74d2e0fbe35303ca382319e',
-    siteId: 'f4532f88661d56d9c4db2f3a',
-    userId: 'jSQnZBWuaMcR5Vr1WFRyuFE9uZp2'
-  };
-</script>
-<script src="https://root-foundry.com/tracking/tracker.js"></script>
+    <script src="https://root-foundry.com/api/sites/f4532f88661d56d9c4db2f3a/tracking-script" defer></script>
 
 
+    <script src="sentry-config.js"></script>
+    <script src="https://js.sentry-cdn.com/48c8a612da837d6c2ec8bfa818968c87.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -46,20 +46,25 @@
         <div class="container">
             <div class="header-content">
               <div class="logo">
-                    <a href="index.html" class="logo-link">
-                        <img src="cropped-logo.png" alt="A Rai of Sunshine logo" height="60">
+                    <a href="/" class="logo-link">
+                        <img src="cropped-logo.webp" alt="A Rai of Sunshine logo" width="60" height="60">
                     </a>
                 </div>
                 
                 <nav class="nav-desktop">
-                    <a href="about.html" class="nav-link">About</a>
-                    <a href="services.html" class="nav-link">Services</a>
-                    <a href="join.html" class="nav-link">Get Involved</a>
-                    <a href="resources.html" class="nav-link">Resources</a>
-                    <a href="contact.html" class="nav-link">Contact</a>
+                    <a href="/about" class="nav-link">About</a>
+                    <a href="/services" class="nav-link">Services</a>
+                    <a href="/join" class="nav-link">Get Involved</a>
+                    <a href="/resources" class="nav-link">Resources</a>
+                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="/directory" class="nav-link">Directory</a>
+                    <a href="/contact" class="nav-link">Contact</a>
                 </nav>
 
-                <a href="donate.html" class="btn-donate">DONATE NOW</a>
+                <div class="header-actions">
+                    <a href="/member" class="btn-login" aria-label="Log in or sign up"><i class="fas fa-user-circle" aria-hidden="true"></i><span class="btn-login-text">Log In / Sign Up</span></a>
+                    <a href="/donate" class="btn-donate">DONATE NOW</a>
+                </div>
 
                 <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
@@ -67,12 +72,15 @@
             </div>
 
             <nav class="nav-mobile">
-                <a href="about.html" class="nav-link-mobile">About</a>
-                <a href="services.html" class="nav-link-mobile">Services</a>
-                <a href="join.html" class="nav-link-mobile">Get Involved</a>
-                <a href="resources.html" class="nav-link-mobile">Resources</a>
-                <a href="contact.html" class="nav-link-mobile">Contact</a>
-                <a href="donate.html" class="nav-link-mobile btn-mobile-donate">Donate</a>
+                <a href="/about" class="nav-link-mobile">About</a>
+                <a href="/services" class="nav-link-mobile">Services</a>
+                <a href="/join" class="nav-link-mobile">Get Involved</a>
+                <a href="/resources" class="nav-link-mobile">Resources</a>
+                <a href="/blog" class="nav-link-mobile">Blog</a>
+                <a href="/directory" class="nav-link-mobile">Directory</a>
+                <a href="/member" class="nav-link-mobile" data-account-link>Log In / Sign Up</a>
+                <a href="/contact" class="nav-link-mobile">Contact</a>
+                <a href="/donate" class="nav-link-mobile btn-mobile-donate">Donate</a>
             </nav>
         </div>
     </header>
@@ -97,6 +105,70 @@
         </div>
     </section>
 
+    <!-- GIVE ONLINE -->
+    <section class="section" id="give">
+        <div class="container-narrow">
+            <h2 class="section-title text-center">Give Online</h2>
+            <p class="text-center" style="margin-bottom: 32px;">
+                Secure payment by card or bank through Stripe. You'll receive an emailed receipt for your records.
+            </p>
+
+            <div id="giveMessage" class="form-message hidden" role="status"></div>
+
+            <form class="contact-form donate-form" id="donateForm" novalidate>
+                <div class="give-frequency" role="radiogroup" aria-label="How often would you like to give?">
+                    <button type="button" role="radio" aria-checked="true" data-frequency="once">One-time</button>
+                    <button type="button" role="radio" aria-checked="false" data-frequency="monthly"><i class="fas fa-heart" aria-hidden="true"></i> Monthly</button>
+                </div>
+
+                <div class="give-amounts" role="radiogroup" aria-label="Donation amount">
+                    <button type="button" role="radio" aria-checked="false" data-amount="25"><strong>$25</strong><span>Supporter</span></button>
+                    <button type="button" role="radio" aria-checked="true" data-amount="50"><strong>$50</strong><span>Contributor</span></button>
+                    <button type="button" role="radio" aria-checked="false" data-amount="100"><strong>$100</strong><span>Champion</span></button>
+                    <button type="button" role="radio" aria-checked="false" data-amount="250"><strong>$250</strong><span>Sponsor</span></button>
+                </div>
+
+                <div class="form-group">
+                    <label for="customAmount">Or enter another amount</label>
+                    <div class="amount-input">
+                        <span aria-hidden="true">$</span>
+                        <input type="number" id="customAmount" class="form-input" min="5" max="10000" step="1" inputmode="decimal" placeholder="Other amount">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="donorName">Your name (optional)</label>
+                        <input type="text" id="donorName" class="form-input" maxlength="100" autocomplete="name">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="donationNote">In honor or memory of (optional)</label>
+                        <input type="text" id="donationNote" class="form-input" maxlength="200" placeholder="e.g. In memory of Grandma Rose">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="giveAnonymous">
+                        <span>Keep my gift anonymous. We won't name you in any public thank-yous.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary give-submit" id="giveBtn">
+                    <i class="fas fa-lock" aria-hidden="true"></i> <span id="giveBtnText">Donate $50</span>
+                </button>
+                <p class="form-hint give-hint">
+                    Minimum $5. See our <a href="/refunds" style="display: inline; text-decoration: underline;">refund policy</a>. <span id="monthlyHint" class="hidden">Monthly gifts are charged on the same day each month and can be changed or cancelled any time.</span>
+                    <a href="#" id="manageGiftLink" class="hidden" target="_blank" rel="noopener">Manage or cancel your monthly gift</a>
+                </p>
+            </form>
+
+            <p class="text-center give-alt">
+                Prefer Cash App? <a href="http://cash.app/$Araiofsunshine2008" target="_blank" rel="noopener">Give via Cash App</a>
+            </p>
+        </div>
+    </section>
+
     <!-- DONATION OPTIONS -->
     <section class="section section-light">
         <div class="container">
@@ -112,8 +184,11 @@
                     <p class="service-card-description">
                         Make a single donation to support our current programs and services.
                     </p>
-                    <a href="http://cash.app/$Araiofsunshine2008" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 20px; width: 100%;">
-                        Donate via Cash App
+                    <a href="#give" class="btn-primary" data-frequency="once" style="margin-top: 20px; width: 100%;">
+                        Give Online
+                    </a>
+                    <a href="http://cash.app/$Araiofsunshine2008" target="_blank" rel="noopener" class="service-link" style="margin-top: 12px; display: inline-block;">
+                        or give via Cash App
                     </a>
                 </div>
 
@@ -126,7 +201,7 @@
                     <p class="service-card-description">
                         Become a sustaining supporter with a monthly recurring donation.
                     </p>
-                    <a href="contact.html" class="btn-primary" style="margin-top: 20px; width: 100%;">
+                    <a href="#give" class="btn-primary" data-frequency="monthly" style="margin-top: 20px; width: 100%;">
                         Set Up Monthly Gift
                     </a>
                 </div>
@@ -134,14 +209,14 @@
                 <!-- In-Kind Donation -->
                 <div class="service-card">
                     <div class="service-card-icon">
-                        <i class="fas fa-box-heart"></i>
+                        <i class="fas fa-gift"></i>
                     </div>
                     <h3 class="service-card-title">In-Kind Donation</h3>
                     <p class="service-card-description">
                         Donate goods, services, or resources that support our community.
                     </p>
-                    <a href="contact.html" class="btn-primary" style="margin-top: 20px; width: 100%;">
-                        Learn More
+                    <a href="/contact" class="btn-primary" style="margin-top: 20px; width: 100%;">
+                        Ask About In-Kind Gifts
                     </a>
                 </div>
             </div>
@@ -156,7 +231,7 @@
             
             <div class="two-column-grid">
                 <div class="feature-box" style="text-align: center;">
-                    <div class="impact-number" style="color: var(--sky-blue);">$25</div>
+                    <div class="impact-number" style="color: var(--sky-blue-text);">$25</div>
                     <h3 class="feature-title">Supporter</h3>
                     <p class="feature-description">
                         Provides educational materials for one family navigating disability resources.
@@ -164,7 +239,7 @@
                 </div>
 
                 <div class="feature-box" style="text-align: center;">
-                    <div class="impact-number" style="color: var(--sky-blue);">$50</div>
+                    <div class="impact-number" style="color: var(--sky-blue-text);">$50</div>
                     <h3 class="feature-title">Contributor</h3>
                     <p class="feature-description">
                         Covers the cost of CPR and First Aid training for a caregiver.
@@ -172,7 +247,7 @@
                 </div>
 
                 <div class="feature-box" style="text-align: center;">
-                    <div class="impact-number" style="color: var(--warm-orange);">$100</div>
+                    <div class="impact-number" style="color: var(--warm-orange-text);">$100</div>
                     <h3 class="feature-title">Champion</h3>
                     <p class="feature-description">
                         Sponsors one month of community support group meetings.
@@ -180,7 +255,7 @@
                 </div>
 
                 <div class="feature-box" style="text-align: center;">
-                    <div class="impact-number" style="color: var(--warm-orange);">$250+</div>
+                    <div class="impact-number" style="color: var(--warm-orange-text);">$250+</div>
                     <h3 class="feature-title">Sponsor</h3>
                     <p class="feature-description">
                         Provides comprehensive support services for multiple families in need.
@@ -190,7 +265,7 @@
 
             <div style="text-align: center; margin-top: 40px;">
                 <p class="body-large">Every amount makes a difference, no matter the size.</p>
-                <a href="http://cash.app/$Araiofsunshine2008" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 20px; display: inline-block;">
+                <a href="#give" class="btn-primary" style="margin-top: 20px; display: inline-block;">
                     <i class="fas fa-heart"></i> Donate Now
                 </a>
             </div>
@@ -205,30 +280,30 @@
             <div class="info-boxes">
                 <div class="info-box">
                     <i class="fas fa-users" style="font-size: 32px; color: var(--warm-orange); margin-bottom: 16px;"></i>
-                    <h4>Become a Member</h4>
+                    <h3>Become a Member</h3>
                     <p>Join our community and participate in our programs</p>
-                    <a href="join.html" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    <a href="/join" class="service-link">See Membership Options <i class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="info-box">
                     <i class="fas fa-hands-helping" style="font-size: 32px; color: var(--warm-orange); margin-bottom: 16px;"></i>
-                    <h4>Volunteer</h4>
+                    <h3>Volunteer</h3>
                     <p>Give your time and skills to support our mission</p>
-                    <a href="contact.html" class="service-link">Get Involved <i class="fas fa-arrow-right"></i></a>
+                    <a href="/contact" class="service-link">Get Involved <i class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="info-box">
                     <i class="fas fa-share-alt" style="font-size: 32px; color: var(--warm-orange); margin-bottom: 16px;"></i>
-                    <h4>Spread the Word</h4>
+                    <h3>Spread the Word</h3>
                     <p>Share our mission with your friends and community</p>
                     <a href="#social" class="service-link">Follow Us <i class="fas fa-arrow-right"></i></a>
                 </div>
 
                 <div class="info-box">
                     <i class="fas fa-building" style="font-size: 32px; color: var(--warm-orange); margin-bottom: 16px;"></i>
-                    <h4>Corporate Giving</h4>
+                    <h3>Corporate Giving</h3>
                     <p>Partner with us through corporate sponsorship</p>
-                    <a href="contact.html" class="service-link">Contact Us <i class="fas fa-arrow-right"></i></a>
+                    <a href="/contact" class="service-link">Contact Us <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -238,7 +313,7 @@
     <section class="section">
         <div class="container-narrow">
             <div style="background: var(--light-gray); padding: 40px; border-radius: 12px; text-align: center;">
-                <i class="fas fa-file-invoice-dollar" style="font-size: 48px; color: var(--sky-blue); margin-bottom: 20px;"></i>
+                <i class="fas fa-file-invoice-dollar" style="font-size: 48px; color: var(--sky-blue-text); margin-bottom: 20px;"></i>
                 <h3 style="margin-bottom: 16px;">Tax-Deductible Donation</h3>
                 <p>
                     A Rai of Sunshine of North Florida Inc. is a 501(c)(3) non-profit organization. 
@@ -259,8 +334,8 @@
                 <h2 class="cta-title">Thank You for Your Support!</h2>
                 <p class="cta-text">Together, we're building a more inclusive and supportive community</p>
                 <div class="cta-buttons">
-                    <a href="http://cash.app/$Araiofsunshine2008" target="_blank" rel="noopener" class="btn-primary">DONATE NOW</a>
-                    <a href="contact.html" class="btn-secondary btn-secondary-light">HAVE QUESTIONS?</a>
+                    <a href="#give" class="btn-primary">DONATE NOW</a>
+                    <a href="/contact" class="btn-secondary btn-secondary-light">HAVE QUESTIONS?</a>
                 </div>
             </div>
         </div>
@@ -286,19 +361,22 @@
                 <div class="footer-section">
                     <h3 class="footer-title">Quick Links</h3>
                     <ul class="footer-links">
-                        <li><a href="about.html" class="footer-link">Our Story</a></li>
-                        <li><a href="services.html" class="footer-link">Services</a></li>
-                        <li><a href="resources.html" class="footer-link">Resources</a></li>
-                        <li><a href="events.html" class="footer-link">Events</a></li>
+                        <li><a href="/about" class="footer-link">Our Story</a></li>
+                        <li><a href="/services" class="footer-link">Services</a></li>
+                        <li><a href="/resources" class="footer-link">Resources</a></li>
+                        <li><a href="/blog" class="footer-link">Blog</a></li>
+                        <li><a href="/events" class="footer-link">Events</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-section">
                     <h3 class="footer-title">Get Involved</h3>
                     <ul class="footer-links">
-                        <li><a href="join.html" class="footer-link">Become a Member</a></li>
-                        <li><a href="donate.html" class="footer-link">Donate</a></li>
-                        <li><a href="contact.html" class="footer-link">Volunteer</a></li>
+                        <li><a href="/join" class="footer-link">Become a Member</a></li>
+                        <li><a href="/member" class="footer-link">Member Portal</a></li>
+                        <li><a href="/directory" class="footer-link">Business Directory</a></li>
+                        <li><a href="/donate" class="footer-link">Donate</a></li>
+                        <li><a href="/contact" class="footer-link">Volunteer</a></li>
                     </ul>
                 </div>
 
@@ -307,11 +385,15 @@
                     <ul class="footer-contact">
                         <li>
                             <i class="fas fa-map-marker-alt"></i>
-                            805 N. Jefferson Street unit 805, Monticello, FL, United States
+                            850 N. Jefferson Street, Unit 805, Monticello, FL 32344
                         </li>
                         <li>
                             <i class="fas fa-envelope"></i>
                             <a href="mailto:araiofsunshineofnorthflorida@gmail.com" class="footer-link">araiofsunshineofnorthflorida@gmail.com</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            Monday–Friday, 8:00 AM – 6:00 PM
                         </li>
                     </ul>
                 </div>
@@ -319,6 +401,7 @@
 
             <div class="footer-bottom">
                  <p>&copy; <span class="current-year">2026</span> A Rai of Sunshine of North Florida Inc. All rights reserved.</p>
+                <p class="footer-legal"><a href="/privacy" class="footer-link">Privacy Policy</a> · <a href="/terms" class="footer-link">Terms of Use</a> · <a href="/refunds" class="footer-link">Refund &amp; Cancellation Policy</a></p>
                 <p class="footer-credit">
                     Website made & managed by <a href="https://root-foundry.com" class="footer-link">Root Foundry LLC</a>
                 </p>
@@ -327,5 +410,105 @@
     </footer>
 
     <script src="script.js"></script>
+    <script type="module">
+        import { app, loadAppCheck } from './firebase-config.js';
+        import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-functions.js';
+        import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const $ = (id) => document.getElementById(id);
+        const MIN = 5;
+        const MAX = 10000;
+        const state = { frequency: 'once', amount: 50 };
+        const money = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 });
+
+        function render() {
+            document.querySelectorAll('.give-frequency [data-frequency]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.frequency === state.frequency)));
+            document.querySelectorAll('.give-amounts [data-amount]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.amount) === state.amount && !$('customAmount').value)));
+            const valid = state.amount >= MIN && state.amount <= MAX;
+            $('giveBtnText').textContent = valid
+                ? `Donate ${money(state.amount)}${state.frequency === 'monthly' ? ' monthly' : ''}`
+                : `Enter an amount from $${MIN} to $${MAX.toLocaleString('en-US')}`;
+            $('giveBtn').disabled = !valid;
+            $('monthlyHint').classList.toggle('hidden', state.frequency !== 'monthly');
+        }
+
+        function setFrequency(f) {
+            state.frequency = f === 'monthly' ? 'monthly' : 'once';
+            render();
+        }
+
+        document.querySelectorAll('.give-frequency [data-frequency]').forEach((b) => b.addEventListener('click', () => setFrequency(b.dataset.frequency)));
+        document.querySelectorAll('.give-amounts [data-amount]').forEach((b) => b.addEventListener('click', () => {
+            $('customAmount').value = '';
+            state.amount = Number(b.dataset.amount);
+            render();
+        }));
+        $('customAmount').addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            state.amount = Number.isFinite(v) ? Math.round(v * 100) / 100 : 0;
+            render();
+        });
+
+        // "Give Online" / "Set Up Monthly Gift" buttons elsewhere on the page preselect the frequency.
+        document.querySelectorAll('a[href="#give"][data-frequency]').forEach((a) => a.addEventListener('click', () => setFrequency(a.dataset.frequency)));
+
+        function showMessage(text, type) {
+            const el = $('giveMessage');
+            el.textContent = text;
+            el.className = `form-message ${type}`;
+        }
+
+        // Returning from Stripe Checkout.
+        const result = new URLSearchParams(location.search).get('donation');
+        if (result) {
+            history.replaceState(null, '', location.pathname + '#give');
+            if (result === 'success') {
+                showMessage('Thank you for your gift! A receipt is on its way to your email.', 'success');
+            } else {
+                showMessage('Your donation was cancelled. You have not been charged.', 'error');
+            }
+        }
+
+        // Start reCAPTCHA once someone starts filling in the form, so it's ready when they give.
+        $('donateForm').addEventListener('focusin', () => { loadAppCheck().catch(() => {}); }, { once: true });
+
+        $('donateForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = $('giveBtn');
+            btn.disabled = true;
+            $('giveBtnText').textContent = 'Opening secure checkout…';
+            try {
+                await loadAppCheck(); // checkout requires App Check (invisible reCAPTCHA)
+                const { data } = await httpsCallable(getFunctions(app, 'us-east4'), 'createDonationCheckout')({
+                    amountCents: Math.round(state.amount * 100),
+                    frequency: state.frequency,
+                    donorName: $('donorName').value,
+                    note: $('donationNote').value,
+                    anonymous: $('giveAnonymous').checked,
+                    returnUrl: location.origin + location.pathname
+                });
+                location.href = data.url;
+            } catch (err) {
+                console.error(err);
+                const readable = err?.message && !['functions/internal', 'functions/unknown', 'functions/unavailable'].includes(err.code);
+                showMessage(readable ? err.message
+                    : 'We could not start checkout. Please try again in a few minutes, or give via Cash App.', 'error');
+                $('giveMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                render();
+            }
+        });
+
+        // Link for monthly donors to manage their gift (Stripe's customer portal login), set in the admin area.
+        getDoc(doc(getFirestore(app), 'settings', 'donations')).then((snap) => {
+            const url = snap.exists() ? snap.data().portalLoginUrl : '';
+            if (typeof url === 'string' && url.startsWith('https://billing.stripe.com/')) {
+                $('manageGiftLink').href = url;
+                $('manageGiftLink').classList.remove('hidden');
+            }
+        }).catch(() => {});
+
+        render();
+    </script>
+    <script type="module" src="account-status.js"></script>
 </body>
 </html>

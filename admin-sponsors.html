@@ -105,38 +105,6 @@
             }
         }
         
-        @media (max-width: 768px) {
-            .sponsor-item {
-                flex-direction: column;
-                padding: 16px;
-                gap: 16px;
-            }
-            
-            .sponsor-info {
-                flex-direction: column;
-                gap: 16px;
-                width: 100%;
-            }
-            
-            .sponsor-logo-preview {
-                width: 100%;
-                max-width: 150px;
-                height: 150px;
-                margin: 0 auto;
-            }
-            
-            .sponsor-actions {
-                flex-direction: row;
-                width: 100%;
-                justify-content: center;
-                gap: 16px;
-            }
-            
-            .btn-icon {
-                flex: 0 0 auto;
-            }
-        }
-        
         .admin-card {
             background: white;
             padding: var(--spacing-xl);
@@ -261,7 +229,7 @@
             background: #e67a35;
         }
         
-        .sponsor-item {
+        .sponsor-row {
             background: white;
             padding: 20px;
             border-radius: 12px;
@@ -278,7 +246,7 @@
             box-sizing: border-box;
         }
         
-        .sponsor-item:hover {
+        .sponsor-row:hover {
             border-color: var(--warm-orange);
             box-shadow: 0 4px 12px rgba(255,140,66,0.2);
             transform: translateY(-2px);
@@ -396,7 +364,40 @@
             border-color: #e74c3c;
             background: #ffebee;
         }
-        
+
+        /* Small screens: stack each sponsor card. Kept after the base card rules above so it overrides them. */
+        @media (max-width: 768px) {
+            .sponsor-row {
+                flex-direction: column;
+                padding: 16px;
+                gap: 16px;
+            }
+
+            .sponsor-info {
+                flex-direction: column;
+                gap: 16px;
+                width: 100%;
+            }
+
+            .sponsor-logo-preview {
+                width: 100%;
+                max-width: 150px;
+                height: 150px;
+                margin: 0 auto;
+            }
+
+            .sponsor-actions {
+                flex-direction: row;
+                width: 100%;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .btn-icon {
+                flex: 0 0 auto;
+            }
+        }
+
         .empty-state {
             text-align: center;
             padding: 40px 20px;
@@ -452,6 +453,8 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
     </style>
+    <script src="sentry-config.js"></script>
+    <script src="https://js.sentry-cdn.com/48c8a612da837d6c2ec8bfa818968c87.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- Admin Header -->
@@ -461,6 +464,10 @@
             <div class="admin-nav">
                 <a href="admin-events.html"><i class="fas fa-calendar-alt"></i> Events</a>
                 <a href="admin-sponsors.html" class="active"><i class="fas fa-handshake"></i> Sponsors</a>
+                <a href="admin-businesses.html"><i class="fas fa-store"></i> Businesses</a>
+                <a href="admin-members.html"><i class="fas fa-users"></i> Members</a>
+                <a href="admin-donations.html"><i class="fas fa-hand-holding-heart"></i> Donations</a>
+                <a href="/blog-admin"><i class="fas fa-newspaper"></i> Blog</a>
             </div>
             <div class="admin-actions">
                 <span id="userEmail"></span>
@@ -556,30 +563,26 @@
 
     <!-- Firebase SDK -->
     <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { app } from './firebase-config.js';
         import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
         import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, getDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
-        // Firebase configuration
-        const firebaseConfig = {
-            apiKey: "AIzaSyD260jUFHNr0Tt_MLC3-ogJn4tJTPYZwSU",
-            authDomain: "araiofsunshine.firebaseapp.com",
-            projectId: "araiofsunshine",
-            storageBucket: "araiofsunshine.firebasestorage.app",
-            messagingSenderId: "741022041696",
-            appId: "1:741022041696:web:336a94177b337cf8e5a505"
-        };
-
-        // Initialize Firebase
-        const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
         let currentEditId = null;
+        let pendingDeleteId = null;
 
         // Check authentication
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
             if (user) {
+                // Members also have accounts now; only users listed in `admins` may use this page.
+                const adminDoc = await getDoc(doc(db, 'admins', user.uid)).catch(() => null);
+                if (!adminDoc || !adminDoc.exists()) {
+                    await signOut(auth);
+                    window.location.href = 'admin-login.html';
+                    return;
+                }
                 document.getElementById('userEmail').textContent = user.email;
                 loadSponsors();
             } else {
@@ -633,7 +636,7 @@
                     const sponsor = doc.data();
                     
                     const sponsorItem = document.createElement('div');
-                    sponsorItem.className = 'sponsor-item';
+                    sponsorItem.className = 'sponsor-row';
                     
                     // Build description HTML
                     let descriptionHTML = '';
@@ -795,7 +798,13 @@
 
         // Delete sponsor
         async function deleteSponsor(sponsorId) {
-            if (!confirm('Are you sure you want to delete this sponsor?')) return;
+            // Second click confirms (browser confirm dialogs are blocked in some embedded views).
+            if (pendingDeleteId !== sponsorId) {
+                pendingDeleteId = sponsorId;
+                showError('Click the delete button again to delete this sponsor.');
+                return;
+            }
+            pendingDeleteId = null;
             
             try {
                 await deleteDoc(doc(db, 'sponsors', sponsorId));

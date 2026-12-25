@@ -7,15 +7,71 @@
       "**/node_modules/**",
       "**/*.md",
       ".git/**",
-      ".github/**"
+      ".github/**",
+      "functions/**",
+      "storage.rules",
+      "tools/**",
+      "blog-module/**",
+      "**/*-original.mp4"
     ],
     "cleanUrls": true,
-    "trailingSlash": false
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/blog", "function": { "functionId": "blog", "region": "us-east4" } },
+      { "source": "/blog/**", "function": { "functionId": "blog", "region": "us-east4" } }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(webp|png|jpg|jpeg|gif|svg|ico|mp4)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      }
+    ]
   },
   "firestore": {
     "database": "(default)",
     "location": "us-east4",
     "rules": "firestore.rules",
     "indexes": "firestore.indexes.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.local"
+      ]
+    },
+    {
+      "source": "blog-module/functions",
+      "codebase": "blog",
+      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+    }
+  ],
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "functions": {
+      "port": 5001
+    },
+    "storage": {
+      "port": 9199
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    },
+    "singleProjectMode": true
   }
 }
