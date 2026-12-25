@@ -446,7 +446,8 @@
                 
                 querySnapshot.forEach((doc) => {
                     const event = doc.data();
-                    const eventDate = new Date(event.date);
+                    // A bare YYYY-MM-DD is read as UTC, which is the day before in Florida; the time makes it local.
+                    const eventDate = new Date(`${event.date}T00:00:00`);
                     const formattedDate = eventDate.toLocaleDateString('en-US', {
                         weekday: 'long',
                         year: 'numeric',
